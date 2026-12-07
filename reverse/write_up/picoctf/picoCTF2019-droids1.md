@@ -57,7 +57,7 @@ String password = ctx.getString(R.string.password);
 ```
 itu artinya string password tersedia dalam bentuk string di aplikasi ini.
 
-aku coba periksa apakah tersedia di `string.xml` . string umumnya tersimpan di file xml tersebut.
+aku coba periksa apakah tersedia di `strings.xml` . string umumnya tersimpan di file xml tersebut.
 
 path: `Resources/resources.arsc/res/values/strings.xml`
 
@@ -68,7 +68,7 @@ lalu cari variabel bernama password
 <p align="center"><img width="678" height="500" alt="image" src="https://github.com/user-attachments/assets/2e5ca122-076e-40a2-b316-243218588df1" />
 </p>
 
-dan berhasil ditemukan , sebuah variabel bernama password dengan value `opossum`.
+dan berhasil ditemukan , sebuah variabel _string_ bernama **password** dengan value `opossum`.
 
 ## percobaan eksploitasi
 password : `opossum`
@@ -80,6 +80,6 @@ welldone, password benar dan lolos validasi.
 
 flag: **academy{pining.for.the.fjords}**
 
-flag ini menggunakan validasi sederhana dengan membandingkan input pengguna dengan string yang tersedia secara hardcore di aplikasi.
+flag ini menggunakan validasi sederhana dengan membandingkan input pengguna dengan string yang tersedia secara _hardcoded_ di aplikasi.
 walau tidak langsung terlihat di hasil dekompilasi , namun informasi sensitif seperti password tadi masih bisa di leak dengan memeriksa value nama variabel validator
 di file strings.xml aplikasi. penting untuk menggunakan obfuskasi atau enkripsi satu arah dari pada validasi string plaintext.
