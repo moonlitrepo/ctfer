@@ -100,7 +100,7 @@ hasil: `alphabetsoup`
 password asli nya adalah `alphabetsoup`. untuk memverifikasi password di masukkan ke aplikasi:
 
 <p align="center"><img width="671" height="257" alt="image" src="https://github.com/user-attachments/assets/92798efb-df07-4ba6-b02c-a08f1e78ec7e" /></p>
-dan benar, password itu lolos validasi sehingga progam mencetak string "call it" di kondisi equal/ true. 
+dan benar, password itu lolos validasi sehingga program mencetak string "call it" di kondisi equal/ true. 
 
 langkah selanjutnya adalah membuat aplikasi mencetak _string_ dari kembalian fungsi `cardamom()` tadi. untuk melakukannya dibutuhkan teknik mengubah/menulis ulang kode untuk mengubah alur asli program . teknik ini disebut _Patching_
 
@@ -140,7 +140,7 @@ signapk four_aligned
 
 _apksigner_ :
 ```
-apksigner sign --ks debug.keystore --ks-pass pass:android --key-pass pass:android --out three_signed.apk three_aligned
+apksigner sign --ks debug.keystore --ks-pass pass:android --key-pass pass:android --out four_signed.apk four_aligned
 ```
 
 
