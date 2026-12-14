@@ -8,9 +8,10 @@ Materials di reverse ini akan membahas beberapa dasar dan fundamental dari tekni
 ## Daftar isi
 - [Apa itu Reverse Engineering?](#apa-itu-reverse-engineering?)
 - [Program](#program)
+- [Decompiling!](#decompiling)
 
 
-### Apa itu Reverse Engineering?
+## Apa itu Reverse Engineering?
 
 Reverse engineering  (`rekayasa balik`) adalah teknik **membongkar** suatu sistem atau program tanpa memiliki akses ke _source code_ program tersebut. 
 
