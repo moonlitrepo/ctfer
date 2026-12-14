@@ -12,7 +12,7 @@ Materi di sini akan membahas beberapa fundamental dari teknik `Reverse Engineeri
 - [Apa itu Reverse Engineering?](#apa-itu-reverse-engineering?)
 - [Program](#program)
 - [compile!](#Compile!)
-- [Decompile!](#decompile!)
+- [Decompile!](#Decompile!)
 
 
 ## Apa itu Reverse Engineering?
