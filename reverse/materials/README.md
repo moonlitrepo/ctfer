@@ -11,8 +11,8 @@ Materi di sini akan membahas beberapa fundamental dari teknik `Reverse Engineeri
 ## Daftar isi
 - [Apa itu Reverse Engineering?](#apa-itu-reverse-engineering?)
 - [Program](#program)
-- [compile!](#Compile!)
-- [Decompile!](#Decompile!)
+- [Compile!](#Compile)
+- [Decompile!](#Decompile)
 
 
 ## Apa itu Reverse Engineering?
@@ -54,7 +54,7 @@ tapi apakah bentuknya hanya selalu `.elf` atau `.exe`? tidak juga, program juga 
 
 tapi untuk saat ini pembahasan hanya akan fokus ke program file `.elf` dulu yang cenderung sederhana dan lebih mudah untuk di pelajari sebagai awal mengenal teknik `Reverse Engineering`. 
 
-## Compile!
+## Compile
 disini peranmu adalah `Engineer` nya!, membangun file biner yang bisa di eksekusi oleh sistem operasi.
 
 sebelum melakukan decompile / membongkar file biner, kita harus terbiasa dulu menggunakan file biner. mari gunakan linux sebagai tempat latihan dan bahasa pemrograman C sebagai source code nya. 
@@ -87,7 +87,7 @@ itu artinya compile file `hello.c` menjadi file biner dengan nama `hello`
 
 pastikan tidak ada error dan file hello ada di folder kerja sekarang.
 
-## Decompile!
+## Decompile
 kali ini peranmu berubah menjadi `Penyerangnya!` yang akan me-Reverse file biner milik Engineer.
 
 Untuk mencoba melakukan Reverse engineering kita butuh `TOOLS` yang sering disebut sebagai `Decompiler`. tools ini bisa membongkar suatu program biner seperti `.exe/.elf` 
