@@ -17,7 +17,12 @@ Materi di sini akan membahas beberapa fundamental dari teknik `Reverse Engineeri
 
 ## Apa itu Reverse Engineering?
 
-Reverse engineering  (`rekayasa balik`) adalah teknik **membongkar** suatu sistem atau program tanpa memiliki akses ke _source code_ program tersebut. 
+Pernah dengar istilah `virus`? atau `file.exe`? jika virus dan file.exe tersebut dibuat oleh engineer , maka reverse engineer adalah teknik yang membongkarnya. yap benar 
+ini adalah teknik yang digunakan untuk menganalisis suatu virus,file biner, aplikasi dan banyak lagi!. terpakai juga di CTF tentunya.
+
+okkkey back to the main topic
+
+Reverse engineering (`rekayasa balik`) adalah teknik **membongkar** suatu sistem atau program tanpa memiliki akses ke _source code_ program tersebut untuk memahami bagaimana program tersebut bisa bekerja. 
 
 umumnya seseorang akan menulis kode lalu melakukan kompilasi agar kode tersebut berubah menjadi program _executable_ dan dapat di jalankan di sistem operasi. 
 namun `Reverse Engineering` melakukan sebaliknya. tidak menulis kode tapi membongkar file program untuk mendapatkan kode tersebut dan memahami bagaimana program tersebut bekerja.
