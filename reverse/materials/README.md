@@ -64,7 +64,7 @@ lalu import file tersebut ke ghidra, gunakan _shortcut_ `i` atau klik `file/impo
 
 setelah file ter import pastikan nama file tersedia di halaman utama atau di daftar file ghidra. klik kiri dua kali nama file tersebut untuk memulai analisis jika ada menu popup klik `yes` lalu klik `analyze`. Setelahnya, ghidra secara otomatis akan mulai membongkar file tersebut dan menulis ulang source code dari program.
 
-setelah proses analisis selesai, hal pertama yang perlu di periksa adalah `function` , menu nya ada di jendela sebelah kiri bernama `program tree`. 
+setelah proses analisis selesai, hal pertama yang perlu di periksa adalah `function` , menu nya ada di jendela sebelah kiri bernama `Symbol Tree`. 
 
 kenapa harus memeriksa fungsi? karena untuk mempelajari alur program , kita perlu tahu fungsi utama (`main function`) dari program itu. dan mencari main function bisa di lakukan dengan memeriksa daftar fungsi yang terdeteksi oleh jendela function.
 
