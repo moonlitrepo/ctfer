@@ -11,7 +11,7 @@ Materi di sini akan membahas beberapa fundamental dari teknik `Reverse Engineeri
 ## Daftar isi
 - [Apa itu Reverse Engineering?](#apa-itu-reverse-engineering?)
 - [Program](#program)
-- [compile!](#compile!)
+- [compile!](#Compile!)
 - [Decompile!](#decompile!)
 
 
