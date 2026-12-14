@@ -31,6 +31,11 @@ Sedangkan untuk menjalankan program di `linux` , ketik `./` + `nama_program`, co
 ```
 ./file.elf
 ```
+biasanya file _executable_ di linux tidak menampilkan ekstensi nya jadi lebih sering perintahnya begini:
+```
+./file
+```
+(tanpa .elf)
 
 contoh di linux:
 <p align="center"><img width="272" height="51" alt="image" src="https://github.com/user-attachments/assets/f4198add-d77a-440d-a518-4eac2a259c1d" />
