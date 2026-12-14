@@ -17,7 +17,7 @@ Materi di sini akan membahas beberapa fundamental dari teknik `Reverse Engineeri
 
 ## Apa itu Reverse Engineering?
 
-Pernah dengar istilah `virus`? atau `file.exe`? jika virus dan file.exe tersebut dibuat oleh engineer , maka reverse engineer adalah teknik yang membongkarnya. yap benar 
+Pernah dengar istilah `virus`? atau `file.exe`? jika virus dan file.exe tersebut dibuat oleh engineer , maka reverse engineering adalah teknik yang membongkarnya. yap benar 
 ini adalah teknik yang digunakan untuk menganalisis suatu virus,file biner, aplikasi dan banyak lagi!. terpakai juga di CTF tentunya.
 
 okkkey back to the main topic
