@@ -6,7 +6,7 @@ Materials di reverse ini akan membahas beberapa dasar dan fundamental dari tekni
 >mungkin pembahasan materi disini akan lebih fokus ke konsep dasar.
 
 ## daftar isi
-- [Apa itu Reverse Engineering?](#Apa itu Reverse Engineering?)
+- [Apa itu Reverse Engineering?](#apa-itu-reverse-engineering?)
 
 
 ## Apa itu Reverse Engineering?
