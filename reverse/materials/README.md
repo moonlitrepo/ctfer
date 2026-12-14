@@ -143,3 +143,4 @@ tapi kenapa flag ini tidak muncul saat program di jalankan? jawabannya sederhana
 
 mampu mendekompilasi program biner menggunakan decompiler seperti ghidra adalah skill minimal yang harus dimiliki di awal belajar Reverse engineering!
 
+yang baru saja kita praktikan tadi adalah `Static Analysis` menggunakan ghidra! semakin banyak pengetahuan mengenai sintaks bahasa C , melakukan Static analysis akan menjadi semakin mudah! materi selanjutnya [static-analysis](static-analysis)
