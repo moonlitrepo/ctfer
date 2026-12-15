@@ -31,6 +31,11 @@ namun `Reverse Engineering` melakukan sebaliknya. tidak menulis kode tapi membon
 - compiler : adalah sebuah program yang merubah source code (bahasa pemrograman) seperti C, C++ dsb menjadi file biner yang dibaca oleh sistem operasi sebagai instruksi / perintah. alur: (bahasa pemrograman -> compiler -> file biner)
 
 - decompiler : literally kebalikan dari compiler, sebuah program yang membaca dan membongkar file biner dan menulis ulang instruksi nya dalam bentuk source code (bahasa pemrograman). alur: (file biner -> decompiler -> bahasa pemrograman / serupa)
+
+
+jadi untuk bisa melakukan reverse engineering, kita harus belajar menggunakan `decompiler` itu.
+
+
 tapi program sendiri itu apa ?
 
 ## Program
@@ -92,8 +97,10 @@ itu artinya compile file `hello.c` menjadi file biner dengan nama `hello`
 
 pastikan tidak ada error dan file hello ada di folder kerja sekarang.
 
+lalu coba jalankan file tersebut dengan mengetik `./hello`
+
 ## Decompile
-kali ini peranmu berubah menjadi `Penyerangnya!` yang akan me-Reverse file biner milik Engineer.
+kali ini peranmu berubah menjadi `Reverse Engineer` yang akan membongkar file biner milik Engineer.
 
 Untuk mencoba melakukan Reverse engineering kita butuh `TOOLS` yang sering disebut sebagai `Decompiler`. tools ini bisa membongkar suatu program biner seperti `.exe/.elf` 
 dan menulis ulang source code sesuai instruksi biner nya!.
@@ -102,14 +109,14 @@ Tools yang sangat ku sarankan adalah :
 - Ghidra (Recomended) aku pakai ini
 - Ida Free
 
-untuk cara instalasi tools bisa cari tutorial di youtube atau gunakan AI untuk membantu mengatasi masalah saat proses instalasi.
+untuk cara instalasi tools bisa cari tutorial di youtube dan gunakan AI untuk membantu mengatasi masalah saat proses instalasi.
 
 
 >[!NOTE]
 >jika ghidra yang digunakan adalah ghidra windows, salin file hello ke folder windows terlebih dahulu. karena ghidra windows biasanya tidak mendeteksi folder wsl.
 
 
-setelahnya import file tersebut ke ghidra, gunakan _shortcut_ `i` atau klik `file/import file`
+setelahnya import file tersebut ke ghidra, gunakan _shortcut_ `i` atau klik `file` di kiri atas lalu `import file`
 <p align="center"><img width="962" height="599" alt="image" src="https://github.com/user-attachments/assets/ad89a837-03ec-414e-931c-f098cdbb4e23" />
 </p>
 
