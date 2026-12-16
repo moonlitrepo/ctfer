@@ -20,7 +20,7 @@ selain kemampuan nya, perbedaan utama tentu dalam sintaks bahasa Assembly nya. p
 ## Info umum
 sebenarnya file biner itu isinya hanya berupa angka biner 0 dan 1, dan angka angka tersebut membentu pola yang dapat dipahami komputer sebagai instruksi. 
 
-kode untuk bahan kompilasi:
+kode untuk percobaan, simpan dengan nama hello.c:
 ```
 #include <stdio.h>
 
@@ -35,7 +35,14 @@ int flag(){
     printf("THPCTF{decompiling_is_fun!}");
 }
 ```
-
+lakukan kompilasi pakai `gcc` 
+```
+gcc hello.c -o hello-64
+```
+lalu kompilasi untuk 32 bit
+```
+gcc -m32 hello.c -o hello-32
+```
 
 Identifikasi arsitektur suatu file biner bisa dilakukan dengan menggunakan perintah linux : `file`
 ```
@@ -43,4 +50,11 @@ file <nama-file-biner>
 ```
 
 ## x86
-arsitektur ini PALING banyak di temui di dunia reverse engineering tingkat mudah hingga sulit. karena mudah di buat ia jadi arsitektur favorit para pembuat challenge kategori ini. jadi penting untuk memahami setidaknya dasar dasar nya.
+arsitektur ini PALING banyak di temui di dunia reverse engineering tingkat mudah hingga sulit. dan ada dua jenis yang digunakan yaitu 32 bit: `x86-32` dan 64 bit: `x86-64`
+
+coba lakukan identifikasi menggunakan perintah file pada kedua program tadi:
+
+<p align="center"><img width="953" height="184" alt="image" src="https://github.com/user-attachments/assets/4b99847d-a5e5-4cc6-91f9-0a179adce231" />
+</p>
+perbedaannya terlihat di metadatanya.
+
