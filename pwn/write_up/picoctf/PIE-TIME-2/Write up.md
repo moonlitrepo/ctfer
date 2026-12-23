@@ -9,10 +9,10 @@ Challenge picoctf ini menyajikan sebuah layanan yang memiliki kerentanan _format
 > Alur pengerjaan challenge ini tidak memanfaatkan source code, jadi akan sedikit repot..
 
 ## analysis & exploit
-Challenge ini memberikan _binary_ dan koneksi ke sebuah server. Exploitasi dilakukan pada _binary_ nya secara lokal dulu. langkah langkah yang aku lakukan :
+Challenge ini memberikan _binary_ bernama `vuln` dan koneksi ke sebuah server. Exploitasi dilakukan pada _binary_ nya secara lokal dulu. langkah langkah yang aku lakukan :
 
-- cek metadata
-- cek proteksi
+- Periksa metadata
+- Periksa proteksi
 - menjalankan file binary
 
 ```
@@ -33,14 +33,23 @@ ambatukyah
 Segfault Occurred, incorrect address.
 ```
 
-semua proteksi aktif. tapi biasanya tidak perlu repot repot bypass semuanya. selain itu chall ini tidak memberikan leak address secara gratis. karena ada input nama aku coba input dengan format string untuk 
-mengecek apakah ini rentan atau tidak. 
+Observasi:
+- proteksi: Aktif semua
+- Perilaku permukaan: _binary_ meminta nama, _input_ di cetak ulang lalu _binary_ menyediakan input kedua untuk melompat ke alamat memori yang diinginkan.
+- reaksi : _binary_ berhenti dan mencetak _string_ **Segfault Occurred, incorrect address.**
+
+_binary_ menyediakan layanan lompat ke alamat fungsi sesuai yang kita masukkan, ini akan memberikan kita akses ke seluruh alamat memori di _binary_. Namun karena ada proteksi _PIE_ alamat memori tersebut akan terus berubah selama _runtime binary_. jadi aku perlu mencari kerentanan lain yang bisa di manfaatkan untuk membocorkan alamat memori _binary_ selama _runtime_.
+
+aku mencurigai input pertama, karena ia mencetak ulang input ku. itu pola umum untuk kerentanan _format string_. jadi aku coba lakukan pemeriksaan kerentanan tersebut di 
+input pertama dengan memasukkan sintaks _format string_ seperti `%p%p`
+
 ```
 Enter your name:%p%p
 0xa7025700xfbad2288
 ```
-yosh input ini bukannya ngeprint %p malah print isian stack.dengan ini aku bisa leak alamat penting seperti main dan win. sekarang rencanaku adalah mencari target nya. karena apa yang ada didepan mata sudah di analisis.
-aku menggunakan gdb untuk mencari apakah ada fungsi menarik .
+Bagus!, _binary_ ini membocorkan alamat memori nya, mengindikasikan adanya kerentanan _format string_. Kerentanan ini bisa ku manfaatkan untuk _leak_ alamat memori seperti alamat fungsi _main_. 
+
+Analisis aku lanjutkan menggunakan **gdb** untuk mencari apakah ada fungsi menarik.
 
 ```
 pwndbg> info functions
@@ -75,11 +84,27 @@ Non-debugging symbols:
 0x00000000000014c8  _fini
 pwndbg>
 ```
-okey fokus , jelas sekali disini ada fungsi win : `0x000000000000136a  win` saat aku analisis ternyata fungsi ini akan melakukan print flag, namun sayangnya fungsi ini tidak dipanggil di main. jadi aku harus memanggilnya
-dari layanan jump to yang disediakan author pada program ini. namun biasanya fungsi yang tidak dipanggil tidak ada di stack. aku akan gunakan alamat main untuk mencari base address dan offset fungsi win di servernya.
-`0x0000000000001400  main`. 
+okey, jelas sekali disini ada fungsi win : `0x000000000000136a  win` dan aku menemukan baris menarik di fungsi tersebut:
 
-note PIE : walaupun alamat diacak, 3 digit terakhir tidak diacak. jika melihat fungsi main `400` maka itu lah yang akan jadi target ku nanti.
+```asembbly
+0x00000000000013a5 <+47>:    call   0x1190 <fopen@plt>
+```
+fungsi _win_ memanggil fungsi fopen, pola umum untuk fungsi yang akan membuka sebuah file. file tersebut kemungkinan adalah flag, karena di akhir fungsi, isi file tersebut akan di cetak.
+
+namun fungsi tersebut tidak dipanggil di main sehingga aku tidak akan bisa tahu apa isi file tersebut jika mengandalkan alur normal program. 
+
+kebetulan ada layanan _jump to_ yang disediakan _author_ pada _binary_ ini. 
+
+Rencana:
+- Mencari alamat memori dengan memanfaatkan kerentanan _format string_ yang tersedia.
+- Menghitung _base address_ _binary_
+- Mendapatkan alamat memori _runtime win_
+
+aku akan gunakan alamat _main_ sebagai patokan. karena fungsi main pasti di eksekusi dan alamatnya kemungkinan besar muncul di _stack_. 
+alamat statis fungsi _main_ : `0x0000000000001400  main`. 
+
+>[!IMPORTANT]
+>Walaupun alamat diacak, 3 digit terakhir nya tetap sama. jika melihat fungsi main `400` maka itu lah yang akan jadi target ku nanti.
 
 setelah menemukan alamat penting tersebut aku membuat skrip python untuk melakukan bruteforce ke file binary agar ia meleak seluruh alamatnya dari index 0 hingga 32. (tidak ada alasan khusus kenapa aku pakai range
 ini, biar bagus aja sesuai ukuran byte haha.)
@@ -104,11 +129,11 @@ berikut resultnya :
 
 <img width="352" height="146" alt="image" src="https://github.com/user-attachments/assets/ed059c4e-7418-4865-b36c-20e6a3db329b" />
 
-di index ke 25 terdapat alamat dengan 3 digit terakhir yang mirip dengan fungsi main di gdb. aku melakukan print tepat di index ke 25 dan mencoba memasukkannya ke layanan jump to untuk melakukan fastcheck.
+di index ke 25 terdapat alamat dengan 3 digit terakhir yang mirip dengan fungsi main di _gdb_. aku melakukan print tepat di _index_ ke 25 dan mencoba memasukkannya ke layanan jump to untuk melakukan fastcheck.
 
 <img width="601" height="155" alt="image" src="https://github.com/user-attachments/assets/da2b7dc5-1ac0-473a-9c23-e25194743764" />
 
-jackpot. alamat tersebut valid dan fungsi main nya lompat ke main itu sendiri. tanpa eror. sekarang saat nya menghitung base address. aku melanjutkan skrip dengan menyimpan data leak address main tadi dan 
+_Nice it works_. alamat tersebut valid dan fungsi main nya lompat ke main itu sendiri. tanpa _error_. sekarang saat nya menghitung base address. aku melanjutkan skrip dengan menyimpan data leak address main tadi dan 
 menghitungnya.
 ```Python
  1 from pwn import *
