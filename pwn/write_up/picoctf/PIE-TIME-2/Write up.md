@@ -3,15 +3,13 @@
 # overview
 <img width="646" height="487" alt="image" src="https://github.com/user-attachments/assets/ac9fc3f7-4503-4b05-b39a-0aa6b057b3b6" />
 
-chall dengan kerentanan format string. kerentanan ini bisa digunakan untuk me leak alamat memory stack dan membypass proteksi PIE nya.
+Challenge picoctf ini menyajikan sebuah layanan yang memiliki kerentanan _format string_ dan proteksi lengkap, kita perlu mencari informasi seperti alamat memori program saat berjalan melalui kerentanan _format string_ tersebut dan mendapatkan alamat fungsi win nya.
 
+> [!NOTE]
+> Alur pengerjaan challenge ini tidak memanfaatkan source code, jadi akan sedikit repot..
 
-# note
-aku disini belajar untuk persiapan kompetisi jadi aku akan mencoba solve chall ini dalam waktu 1 instance dan tanpa mendownload source code dan tanpa **ai**
-
-# analysis & exploit
-
-oke jadi pertama disini aku diberi file binary dan koneksi ke server. aku langsung coba akses dan exploit binarynya secara lokal dulu. langkah langkah yang aku lakukan :
+## analysis & exploit
+Challenge ini memberikan _binary_ dan koneksi ke sebuah server. Exploitasi dilakukan pada _binary_ nya secara lokal dulu. langkah langkah yang aku lakukan :
 
 - cek metadata
 - cek proteksi
